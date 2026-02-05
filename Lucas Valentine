@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine</title>
+<style>
+  body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: #fff0f5;
+    margin: 0;
+    padding: 20px;
+    overflow: hidden;
+  }
+
+  img {
+    max-width: 80%;
+    height: auto;
+    margin-top: 20px;
+  }
+
+  h1 {
+    margin-top: 20px;
+  }
+
+  .buttons {
+    margin-top: 30px;
+    position: relative;
+    height: 200px;
+  }
+
+  button {
+    font-size: 20px;
+    padding: 12px 25px;
+    margin: 10px;
+    cursor: pointer;
+  }
+
+  #yesBtn {
+    transition: transform 0.3s;
+  }
+
+  #noBtn {
+    position: absolute;
+  }
+</style>
+</head>
+<body>
+
+<img id="mainImage"
+     src="https://i.imgur.com/7yUvePI.png"
+     alt="Minion holding a heart">
+
+<h1 id="question">Will you be my Valentine?</h1>
+
+<div class="buttons">
+  <button id="yesBtn" onclick="sayYes()">Yes</button>
+  <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+</div>
+
+<script>
+  let scale = 1;
+
+  function moveNo() {
+    const noBtn = document.getElementById("noBtn");
+    const container = document.querySelector(".buttons");
+
+    const maxX = container.clientWidth - noBtn.offsetWidth;
+    const maxY = container.clientHeight - noBtn.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    scale += 0.2;
+    document.getElementById("yesBtn").style.transform =
+      "scale(" + scale + ")";
+  }
+
+  function sayYes() {
+    document.body.innerHTML = `
+      <img src="https://i.imgur.com/3ZQ3Z6R.gif" alt="Fireworks">
+      <h1>YAY 🎆</h1>
+    `;
+  }
+</script>
+
+</body>
+</html>
